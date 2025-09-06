@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kesehatan Finansial</title>
+    <link rel="stylesheet" href="index.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+    <header class="aplikasi-keuangan-header">
+        <div class="aplikasi-keuangan-brand">
+            <img src="logo.png" alt="Logo Kesehatan Finansial">
+            <h1>Kesehatan Finansial</h1>
+            <img src="logo.png" alt="Logo Kesehatan Finansial">
+        </div>
+    </header>
+
+    <main class="aplikasi-keuangan-container">
+        <!-- Form Input -->
+        <section class="aplikasi-keuangan-form-section">
+            <h2>Catat Transaksi Baru</h2>
+            <form id="aplikasi-keuangan-form">
+                <input type="date" id="aplikasi-keuangan-tanggal" required>
+
+                <!-- Pemasukan -->
+                <input type="number" id="aplikasi-keuangan-pemasukan" placeholder="Pemasukan (Rp)" required>
+
+                <!-- Tabungan -->
+                <input type="number" id="aplikasi-keuangan-tabungan" placeholder="Tabungan (Rp)" required>
+
+                <!-- Transportasi -->
+                <input type="number" id="aplikasi-keuangan-bensin" placeholder="Bensin Kendaraan (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-perbaikan-kendaraan" placeholder="Perbaikan Kendaraan (Rp)"
+                    required>
+
+                <!-- Tembakau -->
+                <input type="number" id="aplikasi-keuangan-rokok-1" placeholder="Rokok 1 Slop (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-rokok-2" placeholder="Rokok 2 Slop (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-rokok-3" placeholder="Rokok 3 Slop (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-rokok-4" placeholder="Rokok 4 Slop (Rp)" required>
+
+                <!-- Teknologi & Gadget -->
+                <input type="number" id="aplikasi-keuangan-perbaikan-ponsel" placeholder="Perbaikan Ponsel (Rp)"
+                    required>
+                <input type="number" id="aplikasi-keuangan-perbaikan-laptop" placeholder="Perbaikan Laptop (Rp)"
+                    required>
+                <input type="number" id="aplikasi-keuangan-ponsel-baru" placeholder="Ponsel Baru (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-laptop-baru" placeholder="Laptop Baru (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-aksesori-ponsel" placeholder="Aksesori Ponsel (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-aksesori-laptop" placeholder="Aksesori Laptop (Rp)" required>
+
+                <!-- Perawatan Diri -->
+                <input type="number" id="aplikasi-keuangan-skincare" placeholder="Skincare (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-salon" placeholder="Salon (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-barbershop" placeholder="Barbershop (Rp)" required>
+
+                <!-- Rumah Tangga -->
+                <input type="number" id="aplikasi-keuangan-ortu-saya" placeholder="Orang Tua Saya (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-ortu-pasangan" placeholder="Orang Tua Pasangan (Rp)"
+                    required>
+                <input type="number" id="aplikasi-keuangan-kebutuhan-anak" placeholder="Kebutuhan Anak (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-kebutuhan-pasangan" placeholder="Kebutuhan Pasangan (Rp)"
+                    required>
+                <input type="number" id="aplikasi-keuangan-kebutuhan-pendidikan" placeholder="Kebutuhan Pendidikan (Rp)"
+                    required>
+                <input type="number" id="aplikasi-keuangan-kebutuhan-perbelanjaan"
+                    placeholder="Kebutuhan Perbelanjaan (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-kebutuhan-hiburan" placeholder="Kebutuhan Hiburan (Rp)"
+                    required>
+                <input type="number" id="aplikasi-keuangan-kebutuhan-kesehatan" placeholder="Kebutuhan Kesehatan (Rp)"
+                    required>
+                <input type="number" id="aplikasi-keuangan-dana-darurat" placeholder="Dana Darurat (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-dana-persembahan" placeholder="Dana Persembahan (Rp)"
+                    required>
+                <input type="number" id="aplikasi-keuangan-cicilan" placeholder="Cicilan (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-hutang" placeholder="Hutang (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-asuransi" placeholder="Asuransi (Rp)" required>
+                <input type="number" id="aplikasi-keuangan-pajak" placeholder="Pajak (Rp)" required>
+
+                <input type="text" id="aplikasi-keuangan-catatan" placeholder="Masukan Catatan" required>
+
+                <button type="submit"><i class="fa fa-plus"></i> Tambah</button>
+            </form>
+        </section>
+        <!-- Dashboard Ringkasan Cepat -->
+        <section class="aplikasi-keuangan-dashboard">
+            <div class="aplikasi-keuangan-card gradient-blue">
+                <i class="fa-solid fa-wallet"></i>
+                <div>
+                    <h3>Total Pemasukan</h3>
+                    <p id="dashboard-total-pemasukan">Rp 0</p>
+                </div>
+            </div>
+
+            <div class="aplikasi-keuangan-card gradient-green">
+                <i class="fa-solid fa-piggy-bank"></i>
+                <div>
+                    <h3>Total Tabungan</h3>
+                    <p id="dashboard-total-tabungan">Rp 0</p>
+                </div>
+            </div>
+
+            <div class="aplikasi-keuangan-card gradient-red">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                <div>
+                    <h3>Total Pengeluaran</h3>
+                    <p id="dashboard-total-pengeluaran">Rp 0</p>
+                </div>
+            </div>
+
+            <div class="aplikasi-keuangan-card gradient-purple">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <div>
+                    <h3>Saldo Akhir</h3>
+                    <p id="dashboard-saldo-akhir">Rp 0</p>
+                </div>
+            </div>
+        </section>
+        <!-- Tabel Data -->
+        <section class="aplikasi-keuangan-tabel-section">
+            <h2>Rekapitulasi Transaksi</h2>
+            <div class="aplikasi-keuangan-disclaimer">
+                <i class="fa fa-info-circle"></i>
+                <span>
+                    Seluruh data yang ditampilkan pada aplikasi ini disusun dan disajikan secara terbuka dengan
+                    tujuan untuk mendukung transparansi, akuntabilitas, serta memberikan gambaran yang jelas
+                    mengenai kondisi keuangan. Informasi yang ada tidak dimaksudkan untuk tujuan lain selain
+                    keterbukaan dan pelaporan secara jujur.
+                </span>
+            </div>
+            <div class="aplikasi-keuangan-tabel-wrapper">
+                <table class="aplikasi-keuangan-tabel">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">
+                                Tanggal
+                                <button id="aplikasi-keuangan-sort-toggle" class="aplikasi-keuangan-sort-btn">
+                                    <i id="aplikasi-keuangan-sort-icon" class="fa-solid fa-arrow-up"></i>
+                                </button>
+                            </th>
+                            <th rowspan="2">Pemasukan</th>
+                            <th rowspan="2">Tabungan</th>
+                            <th colspan="2">Transportasi</th>
+                            <th colspan="4">Tembakau</th>
+                            <th colspan="6">Teknologi & Gadget</th>
+                            <th colspan="3">Perawatan Diri</th>
+                            <th colspan="10">Rumah Tangga</th>
+                            <th colspan="4">Pembayaran Rutin</th>
+                            <th rowspan="2">Sisahnya</th>
+                            <th rowspan="2">Catatan</th>
+                            <th rowspan="2">Aksi</th>
+                        </tr>
+                        <tr>
+                            <th>Bensin Kendaraan</th>
+                            <th>Perbaikan Kendaraan</th>
+                            <th>Rokok 1 Slop</th>
+                            <th>Rokok 2 Slop</th>
+                            <th>Rokok 3 Slop</th>
+                            <th>Rokok 4 Slop</th>
+                            <th>Perbaikan Ponsel</th>
+                            <th>Perbaikan Laptop</th>
+                            <th>Ponsel Baru</th>
+                            <th>Laptop Baru</th>
+                            <th>Aksesori Ponsel</th>
+                            <th>Aksesori Laptop</th>
+                            <th>Skincare</th>
+                            <th>Salon</th>
+                            <th>Barbershop</th>
+                            <th>Orang Tua Saya</th>
+                            <th>Orang Tua Pasangan</th>
+                            <th>Kebutuhan Anak</th>
+                            <th>Kebutuhan Pasangan</th>
+                            <th>Kebutuhan Pendidikan</th>
+                            <th>Kebutuhan Perbelanjaan</th>
+                            <th>Kebutuhan Hiburan</th>
+                            <th>Kebutuhan Kesehatan</th>
+                            <th>Dana Darurat</th>
+                            <th>Dana Persembahan</th>
+                            <th>Cicilan</th>
+                            <th>Hutang</th>
+                            <th>Asuransi</th>
+                            <th>Pajak</th>
+                        </tr>
+                    </thead>
+                    <tbody id="aplikasi-keuangan-body"></tbody>
+                </table>
+            </div>
+        </section>
+        <!-- Target Tabungan -->
+        <section class="aplikasi-keuangan-target-section">
+            <h2>Perencanaan Dana Tabungan</h2>
+            <form id="aplikasi-keuangan-target-form">
+                <input type="number" id="aplikasi-keuangan-target-amount" placeholder="Target Dana (Rp)" required>
+                <input type="text" id="aplikasi-keuangan-target-note" placeholder="Catatan tujuan (contoh: Beli motor)"
+                    required>
+                <button type="submit"><i class="fa fa-bullseye"></i> Simpan Target</button>
+            </form>
+            <div id="aplikasi-keuangan-target-display" class="aplikasi-keuangan-target-display hidden">
+                <p><strong>Tujuan:</strong> <span id="aplikasi-keuangan-target-catatan"></span></p>
+                <p><strong>Target:</strong> <span id="aplikasi-keuangan-target-nominal"></span></p>
+                <div class="aplikasi-keuangan-progress-bar">
+                    <div id="aplikasi-keuangan-progress-fill">
+                        <span id="aplikasi-keuangan-progress-text">0%</span>
+                    </div>
+                </div>
+                <div class="aplikasi-keuangan-target-actions">
+                    <button id="aplikasi-keuangan-target-edit"><i class="fa fa-pen"></i> Edit</button>
+                    <button id="aplikasi-keuangan-target-delete"><i class="fa fa-trash"></i> Hapus</button>
+                </div>
+            </div>
+        </section>
+        <div id="aplikasi-keuangan-pagination" class="aplikasi-keuangan-pagination"></div>
+    </main>
+
+    <!-- Modal Install PWA -->
+    <div id="installModal" class="install-modal hidden">
+        <div class="install-content">
+            <h3>Install Aplikasi Kesehatan Finansial</h3>
+            <p>Dapatkan pengalaman lebih baik dengan menginstal aplikasi ini ke perangkat Anda.</p>
+            <div class="install-actions">
+                <button id="installBtn">Install</button>
+                <button id="closeInstall">Nanti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="aplikasi-keuangan-toast" class="aplikasi-keuangan-toast"></div>
+
+    <!-- Tombol Panah yang mengarah ke bawah, dengan id dan class yang sesuai -->
+    <button id="aplikasi-keuangan-scrollBtn" class="aplikasi-keuangan-scroll-btn">
+        <i id="aplikasi-keuangan-arrowIcon" class="fa fa-angle-double-down"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="aplikasi-keuangan-footer">
+        <div class="aplikasi-keuangan-footer-container">
+            <div class="aplikasi-keuangan-footer-brand">
+                <img src="logo.png" alt="Logo Kesehatan Finansial">
+                <h3>Kesehatan Finansial</h3>
+            </div>
+            <div class="aplikasi-keuangan-footer-social">
+                <a href="https://www.instagram.com/viviendochannel" aria-label="Instagram"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@ViVienDoChannel" aria-label="YouTube"><i
+                        class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="aplikasi-keuangan-footer-bottom">
+            <p>© <span id="aplikasi-keuangan-year"></span> Kesehatan Finansial. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="index.js" defer></script>
+</body>
+
+</html>
